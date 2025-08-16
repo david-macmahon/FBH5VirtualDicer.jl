@@ -46,20 +46,20 @@ close(fbh5in)
 
 ## Installation
 
-1. This pacakge and one of its dependencies are available in a separate registry.
+1. This package and one of its dependencies are available in a separate registry.
 The easiest way to install them is to add this as a new registry to your Julia
 configuration:
 
    ```julia
    julia> import Pkg
-   julia> Pkg.Registry.add(url="https://github.com/david-macmahon/MyJuliaregistry")
+   julia> Pkg.Registry.add(url="https://github.com/david-macmahon/MyJuliaRegistry")
    ```
 
    This can also be done in `pkg>` mode (press `]` at the start of a line in the
    REPL to enter `pkg>` mode):
 
    ```julia
-   pkg> registry add https://github.com/david-macmahon/MyJuliaregistry
+   pkg> registry add https://github.com/david-macmahon/MyJuliaRegistry
    ```
 
 2. Add `FBH5VirtualDicer` to your environment:
