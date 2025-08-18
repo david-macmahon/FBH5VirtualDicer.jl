@@ -32,6 +32,12 @@ function virtual_dice(fbh5in::HDF5.File, fbh5out_name::AbstractString, chans::Ab
     # Open output file (virtually diced)
     fbh5out = h5open(fbh5out_name, "w")
 
+    # Copy file level attributes
+    fileattrs = attributes(fbh5in)
+    for k in keys(fileattrs)
+        write_attribute(fbh5out, k, fileattrs[k][])
+    end
+
     # Get size of "data" dataset
     szin = size(fbh5in["data"])
 
@@ -48,6 +54,12 @@ function virtual_dice(fbh5in::HDF5.File, fbh5out_name::AbstractString, chans::Ab
 
     # Create virtual dataset "data" in output file
     newds = create_dataset(fbh5out, "data", datatype(fbh5in["data"]), vspace; virtual=[vmap])
+
+    if haskey(fbh5in["data"], "DIMENSION_LABELS")
+        write_attribute(fbh5out["data"],
+            "DIMENSION_LABELS", fbh5in["data"]["DIMENSION_LABELS"][]
+        )
+    end
 
     # Modify Filterbank header to match channel subset
     fch1out = Filterbank.chanfreq(fbh, first(chans))
