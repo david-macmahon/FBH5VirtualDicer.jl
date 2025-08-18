@@ -1,7 +1,7 @@
 name = "FBH5VirtualDicer"
 uuid = "dd161361-8f7e-4ed6-876f-a79c2e964b05"
 authors = ["David MacMahon <davidm@astro.berkeley.edu>"]
-version = "0.0.1"
+version = "0.0.2"
 
 [deps]
 Blio = "87855aa7-8b24-49b4-b316-97c011f78d17"
